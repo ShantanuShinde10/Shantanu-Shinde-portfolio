@@ -24,14 +24,14 @@ export default function Hero() {
       <div className="absolute left-1/2 -translate-x-1/2 z-10 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0"><FadeIn delay={0.6} y={30}>
         <Magnet padding={150} strength={3} activeTransition="transform 0.3s ease-out" inactiveTransition="transform 0.6s ease-in-out">
           <div className="relative">
-            <CyberGlobe className="w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] md:w-[540px] md:h-[540px] lg:w-[640px] lg:h-[640px]" />
-            <p className="pointer-events-none absolute bottom-[6%] left-1/2 -translate-x-1/2 text-[10px] sm:text-xs uppercase tracking-[0.3em] text-[#D7E2EA]/50 whitespace-nowrap">drag to spin · click to scan</p>
+            <CyberGlobe className="w-[320px] h-[320px] sm:w-[520px] sm:h-[520px] md:w-[540px] md:h-[540px] lg:w-[640px] lg:h-[640px]" />
+            <p className="pointer-events-none absolute top-[4%] left-1/2 -translate-x-1/2 text-[10px] sm:text-xs uppercase tracking-[0.3em] text-[#D7E2EA]/50 whitespace-nowrap">drag to spin · click to scan</p>
           </div>
         </Magnet>
       </FadeIn></div>
       <div className="mt-auto flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 relative z-20">
         <FadeIn y={20} delay={0.35}>
-          <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]" style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}>{profile.tagline}</p>
+          <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[150px] min-[400px]:max-w-[160px] sm:max-w-[220px] md:max-w-[260px]" style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}>{profile.tagline}</p>
         </FadeIn>
         <FadeIn y={20} delay={0.5}><ContactButton /></FadeIn>
       </div>

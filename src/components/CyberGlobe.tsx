@@ -67,6 +67,8 @@ export default function CyberGlobe({ className = '' }: { className?: string }) {
     canvas.addEventListener('pointermove', move)
     canvas.addEventListener('pointerup', up)
     canvas.addEventListener('pointerleave', leave)
+    const cancel = () => { dragging = false }
+    canvas.addEventListener('pointercancel', cancel)
     // auto-scan every few seconds so it feels alive without interaction
     const auto = setInterval(() => {
       const p = pts[Math.floor(Math.random() * N)]
@@ -146,9 +148,9 @@ export default function CyberGlobe({ className = '' }: { className?: string }) {
     return () => {
       cancelAnimationFrame(raf); clearInterval(auto); ro.disconnect()
       canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move)
-      canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave)
+      canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); canvas.removeEventListener('pointercancel', cancel)
     }
   }, [])
 
-  return <canvas ref={ref} className={`touch-none cursor-grab active:cursor-grabbing ${className}`} aria-label="Interactive 3D security network globe. Drag to rotate, click to scan." />
+  return <canvas ref={ref} className={`[touch-action:pan-y] cursor-grab active:cursor-grabbing ${className}`} aria-label="Interactive 3D security network globe. Drag to rotate, click to scan." />
 }
