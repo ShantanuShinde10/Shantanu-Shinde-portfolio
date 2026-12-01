@@ -3,6 +3,8 @@ export const profile = {
   name: 'Shantanu',
   tagline: 'a grc and cybersecurity analyst building audit-ready security programmes',
   email: 'shantanu.kshinde@gmail.com',
+  // Put a public PDF in /public (e.g. /resume.pdf) and set the path here to show a Download Resume button.
+  resumeUrl: '',
   links: { linkedin: 'https://linkedin.com/in/shantanu-shinde-680050263', github: '' },
 }
 
