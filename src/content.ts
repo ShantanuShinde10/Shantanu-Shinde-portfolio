@@ -37,3 +37,9 @@ export const projects = [
     blurb: 'A GitHub Actions pipeline with SAST and SCA gating, plus incident response plan documentation.',
     tags: ['GitHub Actions', 'SonarQube', 'Snyk', 'IRP'] },
 ]
+
+export const education = [
+  { years: '2022 – 2025', degree: 'B.Tech — Computer Science & IT', focus: 'Cyber Security Specialisation', school: 'Symbiosis Skills and Professional University, Pune' },
+  { years: '2024 – 2025', degree: 'Diploma in Cyber Law', focus: 'Law & regulation of cyberspace', school: 'Savitribai Phule Pune University' },
+  { years: '2019 – 2022', degree: 'Diploma in Computer Science', focus: 'Computer science foundations', school: 'Pimpri Chinchwad Polytechnic, Pune' },
+]
