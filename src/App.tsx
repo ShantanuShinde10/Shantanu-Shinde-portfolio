@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import { MotionConfig } from 'framer-motion'
 import RecruiterBar from './components/RecruiterBar'
 import Hero from './sections/Hero'
 import Glance from './sections/Glance'
@@ -28,9 +29,11 @@ export default function App() {
     return () => { cancelAnimationFrame(raf); lenis.destroy(); document.removeEventListener('click', click) }
   }, [])
   return (
-    <main className="bg-[#060B12]" style={{ overflowX: 'clip' }}>
-      <RecruiterBar />
-      <Hero /><Glance /><Marquee /><About /><Journey /><Projects /><Education /><Contact />
-    </main>
+    <MotionConfig reducedMotion="user">
+      <main className="bg-[#060B12]" style={{ overflowX: 'clip' }}>
+        <RecruiterBar />
+        <Hero /><Glance /><Marquee /><About /><Journey /><Projects /><Education /><Contact />
+      </main>
+    </MotionConfig>
   )
 }

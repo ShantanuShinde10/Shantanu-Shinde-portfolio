@@ -12,8 +12,8 @@ function Card({ p, i, total, progress }: { p: Proj; i: number; total: number; pr
   const target = 1 - (total - 1 - i) * 0.03
   const scale = useTransform(progress, [i / total, 1], [1, target])
   return (
-    <div className="h-[85vh]">
-      <motion.div className={`sticky top-24 md:top-32 ${R} border-2 border-[#E6F1FF] bg-[#060B12] p-4 sm:p-6 md:p-8 origin-top`} style={{ scale, top: `calc(6rem + ${i * 28}px)` }}>
+    <div className="[@media(min-height:700px)]:sticky mb-[14vh] sm:mb-[18vh] last:mb-0" style={{ top: `calc(5.5rem + ${i * 28}px)` }}>
+      <motion.div className={`${R} border-2 border-[#E6F1FF] bg-[#060B12] p-4 sm:p-6 md:p-8 origin-top shadow-[0_-20px_40px_rgba(0,0,0,0.6)]`} style={{ scale }}>
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-4 sm:gap-8">
             <span className="hero-heading font-black leading-none" style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}>{String(i + 1).padStart(2, '0')}</span>
