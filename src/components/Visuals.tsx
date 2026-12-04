@@ -2,8 +2,8 @@ import { Check, X, GitCommit, Hammer, ScanSearch, PackageSearch, ShieldCheck, Ro
 import type { ReactNode } from 'react'
 
 export type Slot = 'tl' | 'bl' | 'r'
-const lab = 'text-[#D7E2EA]/60 uppercase tracking-widest text-[9px] sm:text-[11px]'
-const txt = 'text-[#D7E2EA]'
+const lab = 'text-[#E6F1FF]/60 uppercase tracking-widest text-[9px] sm:text-[11px]'
+const txt = 'text-[#E6F1FF]'
 
 const Big = ({ n, l }: { n: string; l: string }) => (
   <div className="flex flex-col items-center justify-center h-full text-center px-3">
@@ -12,7 +12,7 @@ const Big = ({ n, l }: { n: string; l: string }) => (
   </div>
 )
 const Pad = ({ children, c = '' }: { children: ReactNode; c?: string }) => <div className={`h-full w-full p-4 sm:p-6 md:p-8 flex flex-col justify-center ${c}`}>{children}</div>
-const Note = () => <span className="absolute bottom-3 right-5 sm:bottom-4 sm:right-8 text-[8px] sm:text-[10px] uppercase tracking-widest text-[#D7E2EA]/35">illustrative</span>
+const Note = () => <span className="absolute bottom-3 right-5 sm:bottom-4 sm:right-8 text-[8px] sm:text-[10px] uppercase tracking-widest text-[#E6F1FF]/35">illustrative</span>
 
 // deterministic pseudo-random so the grid never flickers between renders
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x) }
@@ -26,20 +26,20 @@ function ISO({ slot }: { slot: Slot }) {
       {themes.map(([n, c], i) => (
         <div key={n}>
           <div className={`flex justify-between ${lab} mb-1`}><span>{n}</span><span>{c}</span></div>
-          <div className="h-1.5 sm:h-2 rounded-full bg-white/10"><div className="h-full rounded-full" style={{ width: `${55 + rnd(i + 3) * 40}%`, background: 'linear-gradient(90deg,#7621B0,#B600A8)' }} /></div>
+          <div className="h-1.5 sm:h-2 rounded-full bg-white/10"><div className="h-full rounded-full" style={{ width: `${55 + rnd(i + 3) * 40}%`, background: 'linear-gradient(90deg,#2F6FED,#00D4FF)' }} /></div>
         </div>
       ))}
     </Pad>
   )
-  const col = (i: number) => { const r = rnd(i); return r > 0.28 ? '#B600A8' : r > 0.1 ? '#BE4C00' : 'rgba(215,226,234,0.18)' }
+  const col = (i: number) => { const r = rnd(i); return r > 0.28 ? '#00B8D9' : r > 0.1 ? '#F59E0B' : 'rgba(230,241,255,0.18)' }
   return (
     <Pad c="items-center">
       <div className="grid grid-cols-[repeat(12,1fr)] gap-1 sm:gap-1.5 w-full max-w-[560px]">
         {Array.from({ length: 93 }, (_, i) => <div key={i} className="aspect-square rounded-[3px] sm:rounded-md" style={{ background: col(i) }} />)}
       </div>
       <div className={`flex gap-4 mt-4 ${lab}`}>
-        <span><i className="inline-block w-2 h-2 rounded-sm bg-[#B600A8] mr-1.5" />Implemented</span>
-        <span><i className="inline-block w-2 h-2 rounded-sm bg-[#BE4C00] mr-1.5" />Partial</span>
+        <span><i className="inline-block w-2 h-2 rounded-sm bg-[#00D4FF] mr-1.5" />Implemented</span>
+        <span><i className="inline-block w-2 h-2 rounded-sm bg-[#F59E0B] mr-1.5" />Partial</span>
         <span><i className="inline-block w-2 h-2 rounded-sm bg-white/20 mr-1.5" />Gap</span>
       </div>
       <Note />
@@ -55,14 +55,14 @@ function TPRM({ slot }: { slot: Slot }) {
     <Pad c="gap-1.5 sm:gap-2.5">
       {checks.map(([t, ok]) => (
         <div key={t} className={`flex items-center gap-2 ${txt} text-[10px] sm:text-sm`}>
-          <span className={`shrink-0 w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center ${ok ? 'bg-[#7621B0]' : 'bg-[#BE4C00]'}`}>{ok ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />}</span>
+          <span className={`shrink-0 w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center ${ok ? 'bg-[#2F6FED]' : 'bg-[#F59E0B]'}`}>{ok ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />}</span>
           <span className="truncate">{t}</span>
         </div>
       ))}
     </Pad>
   )
   const dots = [[1, 4], [2, 2], [3, 3], [4, 4], [4, 1], [2, 4]]
-  const heat = (l: number, i: number) => { const s = l + i; return s >= 8 ? '#BE4C00' : s >= 6 ? '#B600A8' : s >= 4 ? '#7621B0' : '#2a0a3a' }
+  const heat = (l: number, i: number) => { const s = l + i; return s >= 8 ? '#EF4444' : s >= 6 ? '#F59E0B' : s >= 4 ? '#0e7490' : '#12304a' }
   return (
     <Pad c="items-center">
       <div className="flex gap-2 sm:gap-3 items-stretch">
@@ -70,7 +70,7 @@ function TPRM({ slot }: { slot: Slot }) {
         <div>
           <div className="grid grid-cols-5 gap-1 sm:gap-1.5" style={{ width: 'clamp(170px, 26vw, 400px)' }}>
             {Array.from({ length: 25 }, (_, k) => { const row = 4 - Math.floor(k / 5), c = k % 5; const hit = dots.some(([x, y]) => x === c + 1 && y === row + 1)
-              return <div key={k} className="aspect-square rounded-md sm:rounded-lg flex items-center justify-center" style={{ background: heat(row + 1, c + 1) }}>{hit && <span className="w-2/5 h-2/5 rounded-full bg-[#D7E2EA] shadow-[0_0_10px_#fff]" />}</div> })}
+              return <div key={k} className="aspect-square rounded-md sm:rounded-lg flex items-center justify-center" style={{ background: heat(row + 1, c + 1) }}>{hit && <span className="w-2/5 h-2/5 rounded-full bg-[#E6F1FF] shadow-[0_0_10px_#fff]" />}</div> })}
           </div>
           <p className={`${lab} text-center mt-2`}>Impact</p>
         </div>
@@ -81,7 +81,7 @@ function TPRM({ slot }: { slot: Slot }) {
 }
 
 /* ---------- 3. VAPT ---------- */
-const sev: [string, string, number][] = [['Critical', '#BE4C00', 2], ['High', '#B600A8', 5], ['Medium', '#7621B0', 9], ['Low', '#5b6370', 14]]
+const sev: [string, string, number][] = [['Critical', '#EF4444', 2], ['High', '#F59E0B', 5], ['Medium', '#0e7490', 9], ['Low', '#5b6370', 14]]
 function VAPT({ slot }: { slot: Slot }) {
   if (slot === 'tl') return (
     <Pad c="gap-1.5 sm:gap-2">
@@ -102,15 +102,15 @@ function VAPT({ slot }: { slot: Slot }) {
   )
   return (
     <Pad c="items-stretch">
-      <pre className="font-mono text-[#D7E2EA]/90 text-[7px] min-[420px]:text-[9px] sm:text-xs md:text-sm leading-relaxed overflow-hidden whitespace-pre">
-<span className="text-[#B600A8]">$</span> nmap -sV -T4 192.0.2.10{'\n'}
+      <pre className="font-mono text-[#E6F1FF]/90 text-[7px] min-[420px]:text-[9px] sm:text-xs md:text-sm leading-relaxed overflow-hidden whitespace-pre">
+<span className="text-[#00D4FF]">$</span> nmap -sV -T4 192.0.2.10{'\n'}
 Starting Nmap scan...{'\n'}
 PORT     STATE  SERVICE  VERSION{'\n'}
 22/tcp   open   ssh      OpenSSH{'\n'}
 80/tcp   open   http     nginx{'\n'}
 443/tcp  open   https    nginx{'\n'}
-<span className="text-[#BE4C00]">3389/tcp open   rdp      exposed</span>{'\n'}
-<span className="text-[#B600A8]">$</span> <span className="animate-pulse">▍</span>
+<span className="text-[#F59E0B]">3389/tcp open   rdp      exposed</span>{'\n'}
+<span className="text-[#00D4FF]">$</span> <span className="animate-pulse">▍</span>
       </pre>
       <Note />
     </Pad>
@@ -125,7 +125,7 @@ function Dev({ slot }: { slot: Slot }) {
     <Pad c="gap-1.5 sm:gap-2.5">
       {[['SonarQube', 'SAST'], ['Snyk', 'SCA'], ['IRP', 'Documented']].map(([a, b]) => (
         <div key={a} className="flex items-center justify-between">
-          <span className={`${txt} font-medium uppercase text-[10px] sm:text-sm flex items-center gap-2`}><i className="w-2 h-2 rounded-full bg-[#B600A8] shadow-[0_0_8px_#B600A8]" />{a}</span>
+          <span className={`${txt} font-medium uppercase text-[10px] sm:text-sm flex items-center gap-2`}><i className="w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]" />{a}</span>
           <span className={`${lab} hidden sm:inline`}>{b}</span>
         </div>
       ))}
@@ -136,8 +136,8 @@ function Dev({ slot }: { slot: Slot }) {
       <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-0 w-full justify-between">
         {stages.map(([I, n], i) => (
           <div key={n} className="flex sm:flex-col items-center gap-3 sm:gap-2 relative">
-            <div className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center text-[#D7E2EA] border border-white/20"
-              style={{ background: n === 'Gate' ? 'linear-gradient(135deg,#B600A8,#7621B0)' : 'rgba(255,255,255,0.06)', boxShadow: n === 'Gate' ? '0 0 24px #B600A8' : undefined }}>
+            <div className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center text-[#E6F1FF] border border-white/20"
+              style={{ background: n === 'Gate' ? 'linear-gradient(135deg,#00D4FF,#2F6FED)' : 'rgba(255,255,255,0.06)', boxShadow: n === 'Gate' ? '0 0 24px #00D4FF' : undefined }}>
               <I className="w-1/2 h-1/2" />
             </div>
             <span className={lab}>{n}</span>

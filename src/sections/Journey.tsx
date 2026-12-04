@@ -32,10 +32,10 @@ function StageBlock({ s, i }: { s: Stage; i: number }) {
         <FadeIn y={40}>
           <Label>Stage {i + 1} · {s.k}</Label>
           <h3 className="hero-heading font-black uppercase leading-[0.95] tracking-tight mt-2" style={{ fontSize: 'clamp(2rem, 4.6vw, 4rem)' }}>{s.title}</h3>
-          <p className="text-[#D7E2EA] font-medium mt-4">{s.hook}</p>
-          <p className="text-[#D7E2EA]/70 font-light leading-relaxed mt-2 max-w-md">{s.text}</p>
+          <p className="text-[#E6F1FF] font-medium mt-4">{s.hook}</p>
+          <p className="text-[#E6F1FF]/70 font-light leading-relaxed mt-2 max-w-md">{s.text}</p>
           <div className="mt-5"><Label>From my work</Label>
-            <ul className="mt-2 flex flex-wrap gap-2">{s.work.map(w => <li key={w} className="rounded-full border border-[#B600A8]/50 bg-[#B600A8]/10 text-white text-xs px-3 py-1.5">{w}</li>)}</ul>
+            <ul className="mt-2 flex flex-wrap gap-2">{s.work.map(w => <li key={w} className="rounded-full border border-[#00D4FF]/50 bg-[#00D4FF]/10 text-white text-xs px-3 py-1.5">{w}</li>)}</ul>
           </div>
         </FadeIn>
         <FadeIn y={60} delay={0.1}><Card><s.Demo /></Card></FadeIn>
@@ -60,19 +60,19 @@ export default function Journey() {
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on) }
   }, [])
   return (
-    <section id="journey" ref={ref} className="relative bg-[#0C0C0C] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32" style={{ overflowX: 'clip' }}>
+    <section id="journey" ref={ref} className="relative bg-[#060B12] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32" style={{ overflowX: 'clip' }}>
       <nav aria-label="Journey progress" className={`hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 transition-opacity duration-300 ${active >= 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
         {stages.map((s, i) => (
           <a key={s.k} href={`#stage-${i}`} className="group flex items-center gap-3 text-[11px] uppercase tracking-widest" aria-current={active === i} aria-label={s.k}>
-            <span className={`h-2 rounded-full transition-all duration-300 ${active === i ? 'w-8 bg-[#B600A8]' : 'w-2 bg-white/30 group-hover:bg-white/60'}`} />
-            <span className={`hidden 2xl:inline transition-opacity ${active === i ? 'text-white opacity-100' : 'opacity-0 group-hover:opacity-70 text-[#D7E2EA]'}`}>{s.k}</span>
+            <span className={`h-2 rounded-full transition-all duration-300 ${active === i ? 'w-8 bg-[#00D4FF]' : 'w-2 bg-white/30 group-hover:bg-white/60'}`} />
+            <span className={`hidden 2xl:inline transition-opacity ${active === i ? 'text-white opacity-100' : 'opacity-0 group-hover:opacity-70 text-[#E6F1FF]'}`}>{s.k}</span>
           </a>
         ))}
       </nav>
       <div className="max-w-7xl mx-auto xl:pl-16">
         <FadeIn y={40}>
           <h2 className="hero-heading font-black uppercase leading-none tracking-tight text-center" style={{ fontSize: 'clamp(2.6rem, 10vw, 140px)' }}>The audit journey</h2>
-          <p className="text-center text-[#D7E2EA]/70 font-light max-w-2xl mx-auto mt-6 text-base sm:text-lg">Six stages of how I turn security standards into practice. Every stage has something to try, using generic examples and public rules, never employer data.</p>
+          <p className="text-center text-[#E6F1FF]/70 font-light max-w-2xl mx-auto mt-6 text-base sm:text-lg">Six stages of how I turn security standards into practice. Every stage has something to try, using generic examples and public rules, never employer data.</p>
         </FadeIn>
         {stages.map((s, i) => <StageBlock key={s.k} s={s} i={i} />)}
       </div>

@@ -12,7 +12,7 @@ export default function VendorScorer() {
   const [a, setA] = useState<Record<string, boolean>>({})
   const raw = qs.reduce((s, q) => s + (a[q.id] ? q.w : 0), 0)
   const score = Math.max(0, raw)
-  const tier = score >= 7 ? ['High', '#BE4C00'] : score >= 3 ? ['Medium', '#B600A8'] : ['Low', '#7621B0']
+  const tier = score >= 7 ? ['High', '#EF4444'] : score >= 3 ? ['Medium', '#F59E0B'] : ['Low', '#00D4FF']
   const asks = [
     score >= 7 && 'Full due diligence, security clauses in the contract and a right to audit',
     score >= 3 && score < 7 && 'Security questionnaire plus evidence review',
@@ -29,7 +29,7 @@ export default function VendorScorer() {
         <div className="mt-3 flex flex-col gap-3">
           {qs.map(q => (
             <div key={q.id} className="flex items-center justify-between gap-3">
-              <span className="text-sm font-light text-[#D7E2EA]/85" id={`q-${q.id}`}>{q.t}</span>
+              <span className="text-sm font-light text-[#E6F1FF]/85" id={`q-${q.id}`}>{q.t}</span>
               <div className="flex gap-1.5 shrink-0" role="group" aria-labelledby={`q-${q.id}`}>
                 <Chip on={a[q.id] === true} onClick={() => setA(s => ({ ...s, [q.id]: true }))}>Yes</Chip>
                 <Chip on={a[q.id] === false} onClick={() => setA(s => ({ ...s, [q.id]: false }))}>No</Chip>
@@ -42,12 +42,12 @@ export default function VendorScorer() {
         <Label>Inherent vendor risk</Label>
         <div className="flex items-end gap-3 mt-2">
           <span className="text-5xl font-black leading-none" style={{ color: tier[1] }}>{tier[0]}</span>
-          <span className="text-[#D7E2EA]/50 pb-1">score {score}</span>
+          <span className="text-[#E6F1FF]/50 pb-1">score {score}</span>
         </div>
         <div className="h-2 rounded-full bg-white/10 mt-3 overflow-hidden"><div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.min(100, score / 11 * 100)}%`, background: tier[1] }} /></div>
-        <p className="mt-5 text-[10px] uppercase tracking-widest text-[#D7E2EA]/50">What I would ask for</p>
-        <ul className="mt-2 flex flex-col gap-2 text-sm font-light text-[#D7E2EA]/85 list-disc pl-4">{asks.map(x => <li key={x}>{x}</li>)}</ul>
-        <p className="mt-4 text-[10px] uppercase tracking-widest text-[#D7E2EA]/30">Illustrative scoring, not a real methodology</p>
+        <p className="mt-5 text-[10px] uppercase tracking-widest text-[#E6F1FF]/50">What I would ask for</p>
+        <ul className="mt-2 flex flex-col gap-2 text-sm font-light text-[#E6F1FF]/85 list-disc pl-4">{asks.map(x => <li key={x}>{x}</li>)}</ul>
+        <p className="mt-4 text-[10px] uppercase tracking-widest text-[#E6F1FF]/30">Illustrative scoring, not a real methodology</p>
       </div>
     </div>
   )

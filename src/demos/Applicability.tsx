@@ -32,22 +32,22 @@ export default function Applicability() {
       <Label>Tap what is true for the business</Label>
       <div className="mt-3 flex flex-wrap gap-2">{qs.map(q => <Chip key={q.id} on={on.has(q.id)} onClick={() => toggle(q.id)}>{q.t}</Chip>)}</div>
       <div className="mt-6 min-h-[180px]" aria-live="polite">
-        {hit.length === 0 ? <p className="text-[#D7E2EA]/50 font-light">Nothing selected yet. Pick one or more above.</p> : (
+        {hit.length === 0 ? <p className="text-[#E6F1FF]/50 font-light">Nothing selected yet. Pick one or more above.</p> : (
           <ul className="grid sm:grid-cols-2 gap-3">
             {hit.map(f => (
               <li key={f.id} className="rounded-2xl border border-white/10 bg-black/30 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium text-[#D7E2EA]">{f.name}</span>
-                  <span className={`text-[10px] uppercase tracking-widest rounded-full px-2 py-1 ${f.level === 'hands-on' ? 'bg-[#B600A8]/30 text-white' : 'bg-white/10 text-[#D7E2EA]/70'}`}>{f.level === 'hands-on' ? 'Hands-on' : 'Familiar'}</span>
+                  <span className="font-medium text-[#E6F1FF]">{f.name}</span>
+                  <span className={`text-[10px] uppercase tracking-widest rounded-full px-2 py-1 ${f.level === 'hands-on' ? 'bg-[#00D4FF]/30 text-white' : 'bg-white/10 text-[#E6F1FF]/70'}`}>{f.level === 'hands-on' ? 'Hands-on' : 'Familiar'}</span>
                 </div>
-                <p className="text-[10px] uppercase tracking-widest text-[#D7E2EA]/40 mt-1">{f.type}</p>
-                <p className="text-sm font-light text-[#D7E2EA]/70 mt-2">{res[f.id]}</p>
+                <p className="text-[10px] uppercase tracking-widest text-[#E6F1FF]/40 mt-1">{f.type}</p>
+                <p className="text-sm font-light text-[#E6F1FF]/70 mt-2">{res[f.id]}</p>
               </li>
             ))}
           </ul>
         )}
       </div>
-      <p className="mt-4 text-[10px] uppercase tracking-widest text-[#D7E2EA]/30">Simplified for illustration, not legal advice</p>
+      <p className="mt-4 text-[10px] uppercase tracking-widest text-[#E6F1FF]/30">Simplified for illustration, not legal advice</p>
     </div>
   )
 }

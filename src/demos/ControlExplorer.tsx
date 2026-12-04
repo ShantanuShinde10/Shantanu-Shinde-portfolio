@@ -44,18 +44,18 @@ export default function ControlExplorer() {
         <div className="flex flex-col gap-1.5 max-h-[320px] overflow-auto pr-1">
           {t.items.map(i => (
             <button key={i.id} type="button" onClick={() => setSel(i.id)} aria-pressed={c.id === i.id}
-              className={`text-left rounded-xl border px-3 py-2 text-sm transition-colors ${c.id === i.id ? 'border-[#B600A8] bg-[#B600A8]/15 text-white' : 'border-white/10 text-[#D7E2EA]/80 hover:bg-white/5'}`}>
-              <span className="text-[#B600A8] font-medium mr-2">{i.id}</span><span className="font-light">{i.n}</span>
+              className={`text-left rounded-xl border px-3 py-2 text-sm transition-colors ${c.id === i.id ? 'border-[#00D4FF] bg-[#00D4FF]/15 text-white' : 'border-white/10 text-[#E6F1FF]/80 hover:bg-white/5'}`}>
+              <span className="text-[#00D4FF] font-medium mr-2">{i.id}</span><span className="font-light">{i.n}</span>
             </button>
           ))}
-          <p className="text-[10px] uppercase tracking-widest text-[#D7E2EA]/30 mt-1">A sample of {t.count} controls in this theme</p>
+          <p className="text-[10px] uppercase tracking-widest text-[#E6F1FF]/30 mt-1">A sample of {t.count} controls in this theme</p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-black/30 p-5" aria-live="polite">
-          <p className="text-[#B600A8] text-sm font-medium">Control {c.id}</p>
-          <h4 className="text-[#D7E2EA] font-medium text-lg leading-snug mt-1">{c.n}</h4>
-          <Label>In plain English</Label><p className="font-light text-[#D7E2EA]/80 mt-1 mb-3">{c.plain}</p>
-          <Label>Evidence an auditor expects</Label><p className="font-light text-[#D7E2EA]/80 mt-1">{c.ev}</p>
-          {c.used && <p className="mt-4 rounded-full bg-[#B600A8]/20 border border-[#B600A8]/50 text-white text-xs px-3 py-1.5 inline-block">I have worked on: {c.used}</p>}
+          <p className="text-[#00D4FF] text-sm font-medium">Control {c.id}</p>
+          <h4 className="text-[#E6F1FF] font-medium text-lg leading-snug mt-1">{c.n}</h4>
+          <Label>In plain English</Label><p className="font-light text-[#E6F1FF]/80 mt-1 mb-3">{c.plain}</p>
+          <Label>Evidence an auditor expects</Label><p className="font-light text-[#E6F1FF]/80 mt-1">{c.ev}</p>
+          {c.used && <p className="mt-4 rounded-full bg-[#00D4FF]/20 border border-[#00D4FF]/50 text-white text-xs px-3 py-1.5 inline-block">I have worked on: {c.used}</p>}
         </div>
       </div>
     </div>

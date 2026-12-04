@@ -2,15 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body, #root { background: #0C0C0C; font-family: 'Kanit', sans-serif; }
+html, body, #root { background: #060B12; font-family: 'Kanit', sans-serif; }
 html { scroll-padding-top: 72px; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { html:not(.lenis) { scroll-behavior: smooth; } }
-:focus-visible { outline: 2px solid #B600A8; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #00D4FF; outline-offset: 2px; }
 .hero-heading {
-  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  background: linear-gradient(180deg, #5f7a96 0%, #d6ecff 100%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }

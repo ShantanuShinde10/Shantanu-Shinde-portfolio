@@ -17,27 +17,27 @@ export default function BreachClock() {
       <Label>Drag time forward from the moment you detect an incident</Label>
       <div className="flex items-center gap-4 mt-3">
         <span className="text-4xl sm:text-5xl font-black hero-heading leading-none whitespace-nowrap min-w-[8.5rem] pr-1">T+{fmt(hours)}</span>
-        <input type="range" min={0} max={100} value={v} onChange={e => setV(+e.target.value)} aria-label="Time since detection" className="flex-1 accent-[#B600A8]" />
+        <input type="range" min={0} max={100} value={v} onChange={e => setV(+e.target.value)} aria-label="Time since detection" className="flex-1 accent-[#00D4FF]" />
       </div>
       <div className="mt-3 flex flex-wrap gap-2">{[6, 72, 360, 1440].map(h => <Chip key={h} onClick={() => set(h)}>{fmt(h)}</Chip>)}</div>
       <ul className="mt-5 grid sm:grid-cols-2 gap-3" aria-live="polite">
         {regs.map(r => {
           const over = hours >= r.h, soon = !over && hours >= r.h * 0.7
-          const st = over ? ['Overdue', '#BE4C00'] : soon ? ['Due soon', '#B600A8'] : ['On track', '#7621B0']
+          const st = over ? ['Overdue', '#EF4444', '#fff'] : soon ? ['Due soon', '#F59E0B', '#06121c'] : ['On track', '#0e7490', '#fff']
           return (
             <li key={r.id} className="rounded-2xl border bg-black/30 p-4" style={{ borderColor: st[1] + '99' }}>
               <div className="flex justify-between items-center gap-2">
-                <span className="font-medium text-[#D7E2EA]">{r.n}</span>
-                <span className="text-[10px] uppercase tracking-widest rounded-full px-2 py-1 text-white" style={{ background: st[1] }}>{st[0]}</span>
+                <span className="font-medium text-[#E6F1FF]">{r.n}</span>
+                <span className="text-[10px] uppercase tracking-widest rounded-full px-2 py-1" style={{ background: st[1], color: st[2] }}>{st[0]}</span>
               </div>
-              <p className="text-xs uppercase tracking-widest text-[#D7E2EA]/40 mt-1">Deadline {fmt(r.h)} · to {r.who}</p>
-              <p className="text-sm font-light text-[#D7E2EA]/70 mt-2">{r.note}</p>
+              <p className="text-xs uppercase tracking-widest text-[#E6F1FF]/40 mt-1">Deadline {fmt(r.h)} · to {r.who}</p>
+              <p className="text-sm font-light text-[#E6F1FF]/70 mt-2">{r.note}</p>
               <div className="h-1.5 rounded-full bg-white/10 mt-3 overflow-hidden"><div className="h-full" style={{ width: `${Math.min(100, hours / r.h * 100)}%`, background: st[1] }} /></div>
             </li>
           )
         })}
       </ul>
-      <p className="mt-4 text-[10px] uppercase tracking-widest text-[#D7E2EA]/30">Simplified summary of public rules, not legal advice. Check the current text before relying on it.</p>
+      <p className="mt-4 text-[10px] uppercase tracking-widest text-[#E6F1FF]/30">Simplified summary of public rules, not legal advice. Check the current text before relying on it.</p>
     </div>
   )
 }

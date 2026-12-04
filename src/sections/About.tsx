@@ -4,7 +4,7 @@ import AnimatedText from '../components/AnimatedText'
 import { ContactButton } from '../components/Buttons'
 import { about } from '../content'
 const Orb = ({ children }: { children: React.ReactNode }) => (
-  <div className="aspect-square w-full rounded-[28%] flex items-center justify-center text-[#D7E2EA]" style={{ background: 'linear-gradient(135deg,#7621B0,#18011F)', boxShadow: '4px 4px 20px #7721B1 inset' }}>{children}</div>
+  <div className="aspect-square w-full rounded-[28%] flex items-center justify-center text-[#E6F1FF]" style={{ background: 'linear-gradient(135deg,#2F6FED,#0a2540)', boxShadow: '4px 4px 20px #2F6FED inset' }}>{children}</div>
 )
 export default function About() {
   return (
@@ -16,7 +16,7 @@ export default function About() {
       <div className="flex flex-col items-center gap-16 sm:gap-20 md:gap-24 relative z-10">
         <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
           <FadeIn delay={0} y={40}><h2 className="hero-heading font-black uppercase leading-none tracking-tight text-center" style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}>About me</h2></FadeIn>
-          <AnimatedText text={about} className="text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[560px]" style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }} />
+          <AnimatedText text={about} className="text-[#E6F1FF] font-medium text-center leading-relaxed max-w-[560px]" style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }} />
         </div>
         <ContactButton />
       </div>

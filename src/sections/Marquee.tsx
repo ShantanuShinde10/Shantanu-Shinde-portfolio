@@ -6,8 +6,8 @@ function Row({ items, offset, dir }: { items: string[]; offset: number; dir: 1 |
   return (
     <div className="flex gap-3 w-max" style={{ transform: `translateX(${dir * (offset - 200)}px)`, willChange: 'transform' }}>
       {all.map((t, i) => (
-        <div key={i} className="shrink-0 w-[420px] h-[270px] rounded-2xl flex items-center justify-center text-center px-6 border border-[#D7E2EA]/15"
-          style={{ background: `linear-gradient(${(i * 37) % 360}deg, #18011F, #2a0a3a 50%, #0C0C0C)` }}>
+        <div key={i} className="shrink-0 w-[420px] h-[270px] rounded-2xl flex items-center justify-center text-center px-6 border border-[#E6F1FF]/15"
+          style={{ background: `linear-gradient(${(i * 37) % 360}deg, #0a2540, #0e2a47 50%, #060B12)` }}>
           <span className="hero-heading font-black uppercase tracking-tight text-4xl">{t}</span>
         </div>
       ))}
@@ -27,7 +27,7 @@ export default function Marquee() {
     return () => window.removeEventListener('scroll', on)
   }, [])
   return (
-    <section ref={ref} className="bg-[#0C0C0C] pt-24 sm:pt-32 md:pt-40 pb-10 flex flex-col gap-3 overflow-hidden">
+    <section ref={ref} className="bg-[#060B12] pt-24 sm:pt-32 md:pt-40 pb-10 flex flex-col gap-3 overflow-hidden">
       <Row items={row1} offset={offset} dir={1} />
       <Row items={row2} offset={offset} dir={-1} />
     </section>
